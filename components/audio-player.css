@@ -1,10 +1,13 @@
-/* Estilos del reproductor de audio (se importan en app/layout.tsx). */
+/* Reproductor de audio: tarjeta azul marino con botón dorado (se importa en app/layout.tsx). */
 .audio-player {
   margin: 1rem 0 1.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: 1rem;
-  background: #f6f3ee;
-  border: 1px solid #e4ddd2;
+  padding: 1rem 1.25rem 1.1rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(240px 140px at 100% 0%, rgba(243, 194, 79, 0.35), rgba(243, 194, 79, 0) 70%),
+    linear-gradient(160deg, #16356a 0%, #0f2a54 55%, #0a1f40 100%);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(15, 42, 84, 0.3);
 }
 .audio-narrador {
   display: flex;
@@ -12,7 +15,7 @@
   gap: 0.4rem;
   margin: 0 0 0.75rem;
   font-size: 0.9rem;
-  color: #6b5f52;
+  color: #f9dc85;
 }
 .audio-controles {
   display: flex;
@@ -30,18 +33,20 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #3d342b;
+  color: #fff;
   cursor: pointer;
 }
+.audio-controles button:hover { background: rgba(255, 255, 255, 0.08); }
 .audio-controles button:focus-visible {
-  outline: 2px solid #8a6d3b;
+  outline: 2px solid #f3c24f;
   outline-offset: 2px;
 }
 .audio-play {
-  width: 56px;
-  height: 56px;
-  background: #3d342b !important;
-  color: #fff !important;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(180deg, #fbdc7e, #f3c24f) !important;
+  color: #0a1f40 !important;
+  box-shadow: 0 6px 16px rgba(243, 194, 79, 0.35);
 }
 .audio-salto {
   position: absolute;
@@ -51,7 +56,7 @@
 .audio-velocidad {
   font-size: 0.9rem;
   font-weight: 700;
-  border: 1px solid #cbbfae !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
   padding: 0 0.6rem;
 }
 .audio-progreso {
@@ -61,11 +66,11 @@
   margin-top: 0.75rem;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  color: #6b5f52;
+  color: rgba(255, 255, 255, 0.85);
 }
 .audio-progreso input[type='range'] {
   flex: 1;
-  accent-color: #3d342b;
+  accent-color: #f3c24f;
 }
 .audio-aviso {
   display: flex;
@@ -73,5 +78,6 @@
   gap: 0.4rem;
   margin: 0.75rem 0 1.25rem;
   font-size: 0.9rem;
-  color: #7a6f63;
+  color: #5a6478;
 }
+.audio-player .audio-aviso { color: #f9dc85; }

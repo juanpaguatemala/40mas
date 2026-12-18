@@ -1,13 +1,18 @@
 :root {
-  --fondo: #f5f2ec;
+  /* Paleta de «24 más»: azul marino, dorado y luz de amanecer (como el arte del programa). */
+  --fondo: #fff8ee;
   --tarjeta: #ffffff;
-  --tinta: #1f2a33;
-  --tinta-2: #3c4852;
-  --suave: #5c6770;
-  --linea: #e3ddd3;
-  --borde: #cfc7ba;
-  --acento: #2f5d6b;
-  --acento-osc: #1f4350;
+  --tinta: #0d1f3c;
+  --tinta-2: #2f3d55;
+  --suave: #5a6478;
+  --linea: #f1e3c9;
+  --borde: #e2cfa6;
+  --acento: #0f2a54;
+  --acento-osc: #071a36;
+  --oro: #f3c24f;
+  --oro-claro: #fbdc7e;
+  --oro-osc: #b97c0c;
+  --cielo: #d6e2f5;
   --serif: Lora, Georgia, 'Times New Roman', serif;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -216,3 +221,146 @@ button { font: inherit; }
 .ayuda-ofrenda svg { flex: none; margin-top: 3px; }
 .ofrenda .btn-ofrenda { margin-top: 6px; }
 .estado-ofrenda .btn-ofrenda { margin-top: 12px; }
+
+
+/* ================= Tema: amanecer, azul marino y dorado ================= */
+body {
+  background:
+    radial-gradient(1200px 520px at 85% -120px, rgba(251, 220, 126, 0.45), transparent 70%),
+    linear-gradient(180deg, #fdf1df 0%, var(--fondo) 420px, #fffdf9 100%);
+  background-attachment: fixed;
+}
+a { color: var(--acento); font-weight: 500; }
+
+/* Portada */
+.portada {
+  position: relative;
+  margin: 0 -20px;
+  padding: 34px 24px 30px;
+  text-align: center;
+  border-radius: 0 0 32px 32px;
+  background:
+    radial-gradient(420px 260px at 88% 18%, rgba(255, 222, 120, 0.95), rgba(255, 222, 120, 0) 70%),
+    radial-gradient(520px 300px at 8% 0%, rgba(180, 203, 238, 0.9), rgba(180, 203, 238, 0) 70%),
+    linear-gradient(180deg, #dfe8f7 0%, #fbe7c8 58%, #fff4e2 100%);
+  box-shadow: 0 10px 30px rgba(185, 124, 12, 0.12);
+  overflow: hidden;
+}
+.marca { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--tinta-2); }
+.portada h1 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--acento);
+}
+.subrayado {
+  display: block;
+  width: 190px;
+  height: 6px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(243, 194, 79, 0), var(--oro) 25%, var(--oro-osc) 60%, rgba(185, 124, 12, 0));
+}
+.portada .lema { margin-top: 10px; font-size: 21px; color: var(--tinta); }
+.pastilla {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(15, 42, 84, 0.25);
+}
+.rasgos {
+  list-style: none;
+  margin: 20px auto 0;
+  padding: 0;
+  max-width: 460px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rasgos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--tinta);
+}
+.rasgos li + li { border-left: 1px solid rgba(13, 31, 60, 0.25); }
+.rasgos svg { color: var(--acento); }
+.portada .autor { margin-top: 18px; color: var(--tinta-2); }
+
+/* Tarjetas */
+.tarjeta-hoy, .ofrenda, .aviso-bloqueo, .apoyo {
+  border: 1px solid var(--linea);
+  box-shadow: 0 1px 2px rgba(13, 31, 60, 0.05), 0 12px 28px rgba(185, 124, 12, 0.1);
+}
+.tarjeta-hoy { border-top: 4px solid var(--oro); }
+.tarjeta-hoy .sobretitulo { color: var(--oro-osc); }
+.tarjeta-hoy h2, .explica h2, .titulo-dia { color: var(--acento); }
+
+/* Botones */
+.btn { background: var(--acento); color: #fff; box-shadow: 0 4px 12px rgba(15, 42, 84, 0.22); }
+.btn:hover { background: var(--acento-osc); color: #fff; }
+.btn-sec { background: #fff; color: var(--acento); border: 1.5px solid var(--acento); box-shadow: none; }
+.btn-sec:hover { background: #f3f6fb; color: var(--acento); }
+.btn-google { background: #fff; color: var(--tinta); border: 1px solid var(--borde); box-shadow: 0 2px 6px rgba(13, 31, 60, 0.08); }
+.btn-google:hover { background: #fffaf1; color: var(--tinta); }
+
+/* Ofrenda en dorado */
+.ofrenda {
+  background:
+    radial-gradient(360px 200px at 100% 0%, rgba(251, 220, 126, 0.55), rgba(251, 220, 126, 0) 70%),
+    #fffdf7;
+  border-color: #f0d796;
+}
+.ofrenda h2 { color: var(--acento); }
+.ofrenda .sobretitulo { color: var(--oro-osc); }
+.ofrenda .btn-ofrenda {
+  background: linear-gradient(180deg, var(--oro-claro), var(--oro));
+  color: var(--acento-osc);
+  font-weight: 700;
+  border: 1px solid #e3ab2c;
+  box-shadow: 0 6px 16px rgba(185, 124, 12, 0.28);
+}
+.ofrenda .btn-ofrenda:hover { background: linear-gradient(180deg, #fde391, #f0b93a); color: var(--acento-osc); }
+.estado-ofrenda { background: #fdf3dc; }
+.estado-ofrenda.ok { background: #e7f2ea; color: #1d4a2f; }
+
+/* Avance y lista de días */
+.avance-barra { background: #f2e4c6; height: 8px; }
+.avance-barra > div { background: linear-gradient(90deg, var(--oro), var(--oro-osc)); }
+.num { background: #f6ead2; color: var(--tinta-2); }
+.num.hecho { background: var(--acento); color: var(--oro); }
+.num.hoy { background: #fff; color: var(--acento); border: 2px solid var(--oro); }
+.fila:hover { background: rgba(251, 220, 126, 0.18); color: var(--acento); }
+.lista h3 { color: var(--oro-osc); }
+
+/* Secciones del día */
+.secciones { background: #f5e8cc; }
+.secciones button[aria-selected='true'] { background: var(--acento); color: #fff; }
+.texto .ejercicio { color: var(--oro-osc); }
+.texto .pregunta { border-left-color: var(--oro); }
+.campo textarea:focus, .campo input:focus { outline: 2px solid var(--oro); outline-offset: 1px; border-color: var(--oro-osc); }
+
+/* Panel */
+.filtros button[aria-selected='true'] { background: var(--acento); border-color: var(--acento); }
+
+/* Pie */
+.pie { color: var(--tinta-2); }
+
+@media (min-width: 720px) {
+  .portada { margin: 0; border-radius: 0 0 36px 36px; padding: 44px 32px 36px; }
+  .portada h1 { font-size: 80px; }
+}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BookOpen, Headphones, NotebookPen } from 'lucide-react';
 import { ListaDias, MiCamino } from '../components/Inicio';
 import Ofrenda from '../components/Ofrenda';
 import { AUDIOS, getAudioUrl } from '../lib/audios';
@@ -17,10 +18,26 @@ export default function Home() {
   return (
     <main className="pagina">
       <header className="portada">
-        <p className="sobretitulo">Guía para llevar el duelo</p>
+        <p className="marca">Apostolado Católico Hechos · BienCatólicos</p>
         <h1>24 más</h1>
+        <span className="subrayado" aria-hidden="true" />
         <p className="lema">Cada día tiene su propio afán</p>
-        <p className="autor">Juan Pablo Mata</p>
+        <p className="pastilla">Guía para llevar el duelo</p>
+        <ul className="rasgos" aria-label="Qué incluye">
+          <li>
+            <Headphones aria-hidden size={26} strokeWidth={1.8} />
+            <span>Reflexiones en audio</span>
+          </li>
+          <li>
+            <BookOpen aria-hidden size={26} strokeWidth={1.8} />
+            <span>40 encuentros</span>
+          </li>
+          <li>
+            <NotebookPen aria-hidden size={26} strokeWidth={1.8} />
+            <span>Ejercicios y diario</span>
+          </li>
+        </ul>
+        <p className="autor">de Juan Pablo Mata</p>
       </header>
 
       <MiCamino items={items} />

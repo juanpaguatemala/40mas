@@ -42,7 +42,8 @@ export function etiquetaDia(dia: number) {
   return `Día ${String(dia).padStart(2, '0')}`;
 }
 
+/** Ofrenda para abrir el camino completo. Se cobra con tarjeta en Recurrente. */
 export const OFRENDA = {
   monto: 'Q40.00',
-  url: 'https://payments.qpaypro.com/checkout/iuKP9yz1l8Pb4892/476253',
+  centavos: 4000,
 };

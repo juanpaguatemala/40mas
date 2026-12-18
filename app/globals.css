@@ -210,3 +210,9 @@ button { font: inherit; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; }
 .acciones-tabla { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn-chico { min-height: 40px; padding: 0 14px; font-size: 14px; }
+
+/* --- Ofrenda con Recurrente --- */
+.ayuda-ofrenda { display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--suave); }
+.ayuda-ofrenda svg { flex: none; margin-top: 3px; }
+.ofrenda .btn-ofrenda { margin-top: 6px; }
+.estado-ofrenda .btn-ofrenda { margin-top: 12px; }

@@ -49,7 +49,7 @@ export default function Home() {
             <strong>Lee y escucha el día 1</strong> sin costo, para conocer la guía.
           </li>
           <li>
-            <strong>Da tu ofrenda de Q40.00</strong> para abrir el camino completo.
+            <strong>Da tu ofrenda de Q40.00</strong> con tarjeta para abrir el camino completo. Se abre en cuanto se aprueba el pago.
           </li>
           <li>
             <strong>Un día a la vez.</strong> Cuando terminas un día, el siguiente se abre al día siguiente. Sin prisa: cada día

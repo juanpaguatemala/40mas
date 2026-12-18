@@ -1,39 +1,79 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { Check, Clock, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Clock, CreditCard, Lock } from 'lucide-react';
 import { BotonGoogle, useSesion, type Cuenta } from './Sesion';
 import { OFRENDA } from '../lib/contenido';
 
-/** Sección de la ofrenda: enlace a QPayPro y registro del número de autorización. */
+type Regreso = 'gracias' | 'cancelado' | null;
+
+/** Sección de la ofrenda: pago con tarjeta en Recurrente. El acceso se abre solo al aprobarse el pago. */
 export default function Ofrenda() {
   const { usuario, cuenta, api, setCuenta } = useSesion();
-  const [autorizacion, setAutorizacion] = useState('');
-  const [nota, setNota] = useState('');
+  const [regreso, setRegreso] = useState<Regreso>(null);
+  const [verificando, setVerificando] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
-  const [editando, setEditando] = useState(false);
+  const verificado = useRef(false);
 
-  const enviar = async (e: FormEvent) => {
-    e.preventDefault();
+  // ¿Viene de vuelta de la página de pago?
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get('pago');
+    if (p === 'gracias' || p === 'cancelado') setRegreso(p);
+  }, []);
+
+  // Al volver de pagar: preguntar al servidor hasta que el pago quede confirmado (unos segundos).
+  useEffect(() => {
+    if (regreso !== 'gracias' || !usuario || verificado.current) return;
+    verificado.current = true;
+    let vivo = true;
+    setVerificando(true);
+    (async () => {
+      for (let intento = 0; intento < 10 && vivo; intento++) {
+        const r = await api<Cuenta>('/api/pago/verificar', { method: 'POST' });
+        if (r.ok && 'estados' in r.data) {
+          setCuenta(r.data);
+          if (r.data.acceso) break;
+        }
+        await new Promise((res) => setTimeout(res, 3000));
+      }
+      if (vivo) setVerificando(false);
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [regreso, usuario, api, setCuenta]);
+
+  // Quitar «?pago=…» de la dirección una vez confirmado, para que recargar no repita nada.
+  useEffect(() => {
+    if (cuenta?.acceso && regreso) {
+      window.history.replaceState(null, '', window.location.pathname + '#ofrenda');
+    }
+  }, [cuenta?.acceso, regreso]);
+
+  const pagar = async () => {
     setError('');
-    if (autorizacion.trim().length < 3) {
-      setError('Escribe el número de autorización que aparece en tu comprobante.');
+    setEnviando(true);
+    const r = await api<{ url?: string; ya?: boolean; error?: string }>('/api/pago/crear', { method: 'POST' });
+    if (r.ok && r.data.url) {
+      window.location.href = r.data.url;
       return;
     }
-    setEnviando(true);
-    const r = await api<Cuenta>('/api/ofrenda', { method: 'POST', body: JSON.stringify({ autorizacion, nota }) });
     setEnviando(false);
-    if (r.ok) {
-      setCuenta(r.data);
-      setEditando(false);
-    } else {
-      setError('No pudimos registrar tu ofrenda. Inténtalo de nuevo.');
+    if (r.ok && r.data.ya) {
+      const e = await api<Cuenta>('/api/estado');
+      if (e.ok) setCuenta(e.data);
+      return;
     }
+    setError(
+      r.data.error === 'pagos-no-configurados'
+        ? 'Los pagos con tarjeta todavía no están activados. Inténtalo más tarde.'
+        : 'No pudimos abrir la página de pago. Revisa tu conexión e inténtalo de nuevo.',
+    );
   };
 
   const of = cuenta?.ofrenda;
-  const mostrarFormulario = usuario && cuenta && !cuenta.acceso && (!of || of.estado === 'rechazada' || editando);
+  const pendienteManual = usuario && cuenta && !cuenta.acceso && of?.estado === 'pendiente' && of.metodo !== 'recurrente';
 
   return (
     <section id="ofrenda" className="ofrenda" aria-labelledby="ofrenda-titulo">
@@ -45,75 +85,63 @@ export default function Ofrenda() {
       </p>
 
       {cuenta?.acceso ? (
-        <p className="estado-ofrenda ok">
+        <p className="estado-ofrenda ok" role="status">
           <Check aria-hidden size={18} /> Tu ofrenda está confirmada. Gracias. Tu camino completo está abierto.
         </p>
-      ) : (
-        <ol className="pasos-ofrenda">
-          <li>
-            <strong>Da tu ofrenda</strong> en la página segura de pago.
-            <a href={OFRENDA.url} target="_blank" rel="noopener noreferrer" className="btn btn-ofrenda">
-              Dar mi ofrenda de {OFRENDA.monto} <ExternalLink aria-hidden size={16} />
-            </a>
-          </li>
-          <li>
-            <strong>Registra tu número de autorización</strong> aquí, con la misma cuenta con la que vas a leer.
-            {!usuario && (
-              <div className="ofrenda-login">
-                <BotonGoogle texto="Entrar para registrarla" />
-              </div>
-            )}
-          </li>
-          <li>
-            <strong>Confirmamos tu ofrenda</strong> y se abre tu camino. Mientras tanto puedes leer el día 1.
-          </li>
-        </ol>
-      )}
-
-      {usuario && cuenta && !cuenta.acceso && of?.estado === 'pendiente' && !editando && (
-        <div className="estado-ofrenda">
+      ) : !usuario ? (
+        <>
+          <p className="ayuda-ofrenda">Primero entra con tu cuenta de Google, para que el acceso quede en tu cuenta.</p>
+          <BotonGoogle texto="Entrar para dar mi ofrenda" />
+        </>
+      ) : !cuenta ? (
+        <p className="cargando">Cargando…</p>
+      ) : verificando || regreso === 'gracias' ? (
+        <div className="estado-ofrenda" role="status">
           <Clock aria-hidden size={18} />
           <div>
-            <p>
-              Recibimos tu número de autorización <strong>{of.autorizacion}</strong>. Lo estamos confirmando.
-            </p>
-            <button type="button" className="enlace-btn" onClick={() => { setAutorizacion(of.autorizacion); setEditando(true); }}>
-              Corregir el número
-            </button>
+            {verificando ? (
+              <p>
+                <strong>Gracias.</strong> Estamos confirmando tu pago con Recurrente…
+              </p>
+            ) : (
+              <>
+                <p>
+                  Tu pago aún no aparece confirmado. Si lo completaste, se abrirá en unos minutos: recarga esta página más
+                  tarde. Si no llegaste a pagar, puedes intentarlo de nuevo.
+                </p>
+                <button type="button" className="btn btn-ofrenda" onClick={() => void pagar()} disabled={enviando}>
+                  <CreditCard aria-hidden size={18} /> {enviando ? 'Abriendo…' : `Intentar de nuevo`}
+                </button>
+              </>
+            )}
           </div>
         </div>
-      )}
-
-      {usuario && cuenta && !cuenta.acceso && of?.estado === 'rechazada' && !editando && (
-        <p className="estado-ofrenda alerta">
-          No pudimos confirmar el número <strong>{of.autorizacion}</strong>. Revisa tu comprobante y vuelve a registrarlo.
-        </p>
-      )}
-
-      {mostrarFormulario && (
-        <form className="form-ofrenda" onSubmit={(e) => void enviar(e)} noValidate>
-          <div className="campo">
-            <label htmlFor="autorizacion">Número de autorización</label>
-            <input
-              id="autorizacion"
-              inputMode="text"
-              autoComplete="off"
-              value={autorizacion}
-              onChange={(e) => setAutorizacion(e.target.value)}
-              aria-describedby="autorizacion-ayuda"
-              aria-invalid={Boolean(error)}
-            />
-            <p id="autorizacion-ayuda" className="ayuda">Aparece en el comprobante que te muestra QPayPro y en el correo de confirmación.</p>
-          </div>
-          <div className="campo">
-            <label htmlFor="nota">Comentario (opcional)</label>
-            <input id="nota" value={nota} onChange={(e) => setNota(e.target.value)} placeholder="Por ejemplo, el nombre de quien pagó" />
-          </div>
-          {error && <p className="error" role="alert">{error}</p>}
-          <button type="submit" className="btn" disabled={enviando}>
-            {enviando ? 'Enviando…' : 'Registrar mi ofrenda'}
+      ) : (
+        <>
+          {regreso === 'cancelado' && (
+            <p className="estado-ofrenda alerta" role="status">
+              No se completó el pago. Cuando quieras, puedes intentarlo de nuevo.
+            </p>
+          )}
+          {pendienteManual && (
+            <p className="estado-ofrenda" role="status">
+              <Clock aria-hidden size={18} /> Tenemos registrada tu ofrenda anterior ({of.autorizacion}) y la estamos
+              revisando. No necesitas pagar otra vez.
+            </p>
+          )}
+          <button type="button" className="btn btn-ofrenda" onClick={() => void pagar()} disabled={enviando}>
+            <CreditCard aria-hidden size={18} /> {enviando ? 'Abriendo la página de pago…' : `Dar mi ofrenda de ${OFRENDA.monto}`}
           </button>
-        </form>
+          <p className="ayuda-ofrenda">
+            <Lock aria-hidden size={14} /> Pago seguro con tarjeta a través de Recurrente. Al aprobarse, tu camino se abre
+            al instante. Mientras tanto puedes leer el día 1.
+          </p>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+        </>
       )}
     </section>
   );

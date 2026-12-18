@@ -43,7 +43,9 @@ El texto del libro nunca está en las páginas públicas: el servidor lo entrega
 | `FIREBASE_PROJECT_ID` | projectId |
 | `FIREBASE_CLIENT_EMAIL` | `client_email` del JSON (paso 1.6) |
 | `FIREBASE_PRIVATE_KEY` | `private_key` del JSON, completa, con los `\n` |
-| `ADMIN_EMAILS` | correos que pueden aprobar ofrendas, separados por comas |
+| `ADMIN_EMAILS` | correos que pueden ver y aprobar ofrendas, separados por comas |
+| `RECURRENTE_SECRET_KEY` | llave secreta de Recurrente (`sk_live_…`; `sk_test_…` para pruebas) |
+| `RECURRENTE_WEBHOOK_SECRET` | secreto del webhook de Recurrente (`whsec_…`) |
 
 4. **Deploy.**
 5. De vuelta en Firebase → **Authentication → Configuración → Dominios autorizados**, agrega tu dominio de Vercel
@@ -51,10 +53,21 @@ El texto del libro nunca está en las páginas públicas: el servidor lo entrega
 
 No configures `DATOS_EN_MEMORIA` ni `NEXT_PUBLIC_USE_EMULATORS` en Vercel: son solo para pruebas locales.
 
-### 3. Aprobar ofrendas
+### 3. Recurrente (cobro de la ofrenda)
 
-Entra a `https://tu-dominio/admin` con un correo de `ADMIN_EMAILS`. Compara cada número de autorización con
-tus cobros en el panel de QPayPro y pulsa **Aprobar** (o **Rechazar**). Desde «Aprobadas» puedes quitar el acceso.
+1. En Recurrente → **Configuración → Desarrolladores y API**, copia la **llave secreta** directo a Vercel como `RECURRENTE_SECRET_KEY`.
+2. Registra el webhook apuntando a `https://40mas-six.vercel.app/api/recurrente/webhook` con el evento
+   `intent.succeeded`, y guarda su secreto `whsec_…` en Vercel como `RECURRENTE_WEBHOOK_SECRET`.
+3. **Redeploy.**
+
+Al pagar, la persona vuelve a la app y su acceso se abre solo: por el webhook, o porque la app consulta el cobro
+en Recurrente al regresar. El monto está en `lib/contenido.ts` (`OFRENDA.centavos`).
+
+### 4. Revisar ofrendas
+
+Entra a `https://tu-dominio/admin` con un correo de `ADMIN_EMAILS`. Las ofrendas pagadas con Recurrente aparecen
+solas en «Aprobadas». Las registradas a mano (por ejemplo, las antiguas de QPayPro) quedan en «Pendientes» para que
+las apruebes. Desde «Aprobadas» puedes quitar el acceso.
 
 ---
 

@@ -76,7 +76,7 @@ export default function Admin() {
       {cuenta?.admin && (
         <>
           <p className="ayuda">
-            Compara cada número de autorización con tus cobros de {OFRENDA.monto} en el panel de QPayPro antes de aprobar.
+            Las ofrendas pagadas con tarjeta en Recurrente se aprueban solas y aparecen en «Aprobadas». Aquí también puedes dar o quitar el acceso a mano.
           </p>
           <div className="filtros" role="tablist" aria-label="Filtrar ofrendas">
             {FILTROS.map((f) => (

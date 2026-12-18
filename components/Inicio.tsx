@@ -79,7 +79,7 @@ export function MiCamino({ items }: { items: ItemLista[] }) {
             {est === 'manana' && <p className="meta"><Lock aria-hidden size={16} /> Se abre mañana. Cada día tiene su propio afán.</p>}
             {est === 'pago' && (
               <>
-                <p className="meta"><Lock aria-hidden size={16} /> Se abre cuando confirmemos tu ofrenda.</p>
+                <p className="meta"><Lock aria-hidden size={16} /> Se abre al dar tu ofrenda.</p>
                 <a href="#ofrenda" className="btn">Dar mi ofrenda</a>
               </>
             )}

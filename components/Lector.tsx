@@ -155,7 +155,7 @@ function Bloqueo({ estado, dia, anterior }: { estado: Estado; dia: number; anter
     return (
       <section className="aviso-bloqueo">
         <Lock aria-hidden size={20} />
-        <p>Para continuar desde el día 2 da tu ofrenda. Cuando la confirmemos, se abrirá tu camino de 40 días.</p>
+        <p>Para continuar desde el día 2 da tu ofrenda. En cuanto se apruebe el pago, se abrirá tu camino de 40 días.</p>
         <Link href="/#ofrenda" className="btn">
           Dar mi ofrenda
         </Link>

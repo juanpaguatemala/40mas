@@ -8,7 +8,7 @@ import type { Estado } from '../lib/desbloqueo';
 export interface Cuenta {
   acceso: boolean;
   completados: Record<string, number>;
-  ofrenda: { estado: 'pendiente' | 'aprobada' | 'rechazada'; autorizacion: string; creada: number } | null;
+  ofrenda: { estado: 'pendiente' | 'aprobada' | 'rechazada'; autorizacion: string; creada: number; metodo?: 'recurrente' | 'manual' } | null;
   estados: Record<string, Estado>;
   admin: boolean;
 }
